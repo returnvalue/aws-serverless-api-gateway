@@ -173,3 +173,12 @@ resource "aws_api_gateway_stage" "api_stage" {
   rest_api_id   = aws_api_gateway_rest_api.users_api.id
   stage_name    = "prod"
 }
+
+# Lambda Permission: Allows API Gateway to invoke the Lambda function
+resource "aws_lambda_permission" "apigw_lambda" {
+  statement_id  = "AllowExecutionFromAPIGateway"
+  action        = "lambda:InvokeFunction"
+  function_name = aws_lambda_function.api_handler.function_name
+  principal     = "apigateway.amazonaws.com"
+  source_arn    = "${aws_api_gateway_rest_api.users_api.execution_arn}/*/*"
+}
