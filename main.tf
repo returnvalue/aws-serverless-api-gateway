@@ -125,3 +125,13 @@ resource "aws_lambda_function" "api_handler" {
     Name = "api-handler"
   }
 }
+
+# API Gateway: The "Front Door" of our Serverless API
+resource "aws_api_gateway_rest_api" "users_api" {
+  name        = "UsersAPI"
+  description = "Serverless API for User Management"
+
+  endpoint_configuration {
+    types = ["REGIONAL"]
+  }
+}
