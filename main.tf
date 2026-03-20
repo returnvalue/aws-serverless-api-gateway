@@ -182,3 +182,9 @@ resource "aws_lambda_permission" "apigw_lambda" {
   principal     = "apigateway.amazonaws.com"
   source_arn    = "${aws_api_gateway_rest_api.users_api.execution_arn}/*/*"
 }
+
+# Output: The final URL to invoke your Serverless API
+output "base_url" {
+  description = "Base URL for API Gateway stage"
+  value       = aws_api_gateway_stage.api_stage.invoke_url
+}
