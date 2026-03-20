@@ -150,3 +150,13 @@ resource "aws_api_gateway_method" "proxy_method" {
   http_method   = "ANY"
   authorization = "NONE"
 }
+
+# API Integration: Connect API Gateway to the Lambda function
+resource "aws_api_gateway_integration" "lambda_integration" {
+  rest_api_id             = aws_api_gateway_rest_api.users_api.id
+  resource_id             = aws_api_gateway_method.proxy_method.resource_id
+  http_method             = aws_api_gateway_method.proxy_method.http_method
+  integration_http_method = "POST"
+  type                    = "AWS_PROXY"
+  uri                     = aws_lambda_function.api_handler.invoke_arn
+}
