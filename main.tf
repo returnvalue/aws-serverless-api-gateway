@@ -166,3 +166,10 @@ resource "aws_api_gateway_deployment" "api_deployment" {
   depends_on  = [aws_api_gateway_integration.lambda_integration]
   rest_api_id = aws_api_gateway_rest_api.users_api.id
 }
+
+# API Stage: The public environment for our API (e.g., 'prod')
+resource "aws_api_gateway_stage" "api_stage" {
+  deployment_id = aws_api_gateway_deployment.api_deployment.id
+  rest_api_id   = aws_api_gateway_rest_api.users_api.id
+  stage_name    = "prod"
+}
