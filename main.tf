@@ -106,3 +106,22 @@ resource "aws_iam_role_policy" "api_lambda_policy" {
 }
 EOF
 }
+
+# Lambda Function: The backend logic for our Serverless API
+resource "aws_lambda_function" "api_handler" {
+  filename      = "function.zip"
+  function_name = "api-handler"
+  role          = aws_iam_role.api_lambda_role.arn
+  handler       = "index.handler"
+  runtime       = "python3.9"
+
+  environment {
+    variables = {
+      DYNAMODB_TABLE = aws_dynamodb_table.users_table.name
+    }
+  }
+
+  tags = {
+    Name = "api-handler"
+  }
+}
