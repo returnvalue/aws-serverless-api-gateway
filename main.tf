@@ -72,3 +72,37 @@ resource "aws_iam_role" "api_lambda_role" {
 }
 EOF
 }
+
+# IAM Policy: Permissions for DynamoDB and CloudWatch
+resource "aws_iam_role_policy" "api_lambda_policy" {
+  name = "api-lambda-policy"
+  role = aws_iam_role.api_lambda_role.id
+
+  policy = <<EOF
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:PutItem",
+        "dynamodb:GetItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:Scan"
+      ],
+      "Resource": "${aws_dynamodb_table.users_table.arn}"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:*:*:*"
+    }
+  ]
+}
+EOF
+}
